@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>India Current Time</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fdfbfb, #ebedee, #dbeafe);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .clock-container {
+            background: rgba(255, 255, 255, 0.75);
+            padding: 40px 60px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+            backdrop-filter: blur(10px);
+        }
+
+        .title {
+            font-size: 28px;
+            color: #334155;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .time {
+            font-size: 64px;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        .seconds {
+            font-size: 28px;
+            color: #3b82f6;
+        }
+
+        .date {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #475569;
+        }
+    </style>
+</head>
+<body>
+
+<div class="clock-container">
+    <div class="title">🇮🇳 India Current Time</div>
+    <div class="time" id="time">
+        00:00:<span class="seconds">00</span>
+    </div>
+    <div class="date" id="date">Loading...</div>
+</div>
+
+<script>
+    function updateIndiaTime() {
+        const now = new Date();
+
+        const istTime = new Date(
+            now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" })
+        );
+
+        let hours = istTime.getHours();
+        let minutes = istTime.getMinutes();
+        let seconds = istTime.getSeconds();
+
+        hours = hours < 10 ? "0" + hours : hours;
+        minutes = minutes < 10 ? "0" + minutes : minutes;
+        seconds = seconds < 10 ? "0" + seconds : seconds;
+
+        document.getElementById("time").innerHTML =
+            `${hours}:${minutes}:<span class="seconds">${seconds}</span>`;
+
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById("date").innerText =
+            istTime.toLocaleDateString("en-IN", options);
+    }
+
+    setInterval(updateIndiaTime, 1000);
+    updateIndiaTime();
+</script>
+
+</body>
+</html>
